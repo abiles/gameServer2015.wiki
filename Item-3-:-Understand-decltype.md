@@ -38,6 +38,9 @@ auto authAndAccess(Container& c, Index i) -> decltype(c[i]) // 이런 문법을 
 ```
 - c++11에서는 single-statement lambda만 리턴 타입을 추론 할 수 있게 한다. 
 
+- single-statement lambda는 statement가 lambda의 실행되는 함수 부분을 말하는 것으로 보아 
+  실행 구문이 한 개인 람다를 말하는 듯 하다. 
+
 - c++14에서는 모든 lambda, 모든 function에서 리턴 타입을 추론 할 수 있게 한다. 
 
 - 따라서 c++14에서는 trailing return type을 제거 할 수 있다. 
