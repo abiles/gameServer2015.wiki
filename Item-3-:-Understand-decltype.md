@@ -93,13 +93,25 @@ decltype(auto) authAndAccess(Container& c, Index i)
     return c[i];           
 }
 
-// 이 템플릿 함수에서 리턴 값이 const가 아닌 참조일 때, 사용자는 컨테이너 내부의 값을 수정할 수 있다. 
-// 하지만 rvalue 값은 이 함수를 통해서 전달 될 수 없다.(const lvalue 참조가 아니기 때문에)
+// 이 템플릿 함수에서 리턴 값이 const가 아닌 참조일 때,
+// 사용자는 컨테이너 내부의 값을 수정할 수 있다. 
+// 하지만 rvalue 값은 이 함수를 통해서 전달 될 수 없다.
+// (const lvalue 참조가 아니기 때문에)
 // rvalue 값도 동시에 다룰 수 있도록 함수를 고치는 것이 최종 목적이 되었다. 
 ```
 
+- rvalue를 사용하는 예제는 아래와 같다. 
+```c++
+std::deque<std::string> makeStringDeque(); // 팩토리 함수
 
 
+auto s = authAndAccess(makeStringDeque(), 5); // std::string s = c[5];
+
+// 5번째 원소를 복사해서 가짐
+// 이런 사용을 위해서는 함수가 lvalue와 rvalue 모두 다룰 수 있도록 해야한다. 
+```
+
+- 오버로딩을 하지 않고 한 번에 lvalue와 rvalue 모두를 다루는 법은 universal reference의 사용하는 것이다. 
 
 ## decltype의 변수에서의 사용
 
