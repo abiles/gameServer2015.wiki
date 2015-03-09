@@ -84,6 +84,7 @@ if (!vw.empty()) {
 
 - 다시 한번 말하지만 위의 예제에서 함수 f(&vw[0])가 불린 상황에서 어떻게 타입을 출력하는지 살필 것이다.
  
+
 1.  일반적으로 typeid를 쓰는 경우
 
 ```c++
@@ -102,6 +103,8 @@ cout << "param = " << typeid(param).name() << '\n';  // param = class Widget con
 // 원래라면 param의 타입은 class Widget const* const& 
 
 ```
+
+
 
 2. f(&vw[0])에 대해서 boost 라이브러리를 사용하는 경우
 
