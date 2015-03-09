@@ -155,3 +155,25 @@ auto myWidget1 = cw;  // Widget myWidget1 = cw;
 decltype(auto) myWidget2 = cw; // const Widget& myWidget2 = cw;
 
 ```
+
+### decltype과 ()와의 관계
+
+```c++
+int x = 0;
+
+decltype(x) // int 
+
+decltype((x)) // int&
+
+//()를 사용하면 lvalue의 경우 &를 붙이게 된다. 
+
+decltype(auto) f()
+{
+  int x = 0;
+  …
+  return (x); // decltype((x))는 int&, 따라서 f는 int&를 반환 한다.
+              // 지역 변수의 참조를 반환하므로 의도된 상황이 아니라면 
+              // 연출되서는 안되는 상황이다. 
+}
+
+```
