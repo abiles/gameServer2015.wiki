@@ -156,7 +156,7 @@ decltype(auto) myWidget2 = cw; // const Widget& myWidget2 = cw;
 
 ```
 
-### decltype과 ()와의 관계
+## decltype과 ()와의 관계
 
 ```c++
 int x = 0;
