@@ -14,7 +14,9 @@ if(f(w)) ... //decltype(f(w))는 bool
 ```
 - decltype은 ()안에 들어온 인자의 타입을 직관적으로 말해준다. 
 
-## decltype의 사용 
+## decltype의 함수에서의 사용 
+
+### 일반적인 개념 및 사용
 
 - decltype은 함수의 반환 타입이 함수의 매개 변수 타입에 의해 결정되는 함수 템플릿에서 많이 사용된다. 
 
@@ -53,6 +55,62 @@ auto authAndAccess(Container& c, Index i)
 ```
 
 - 위 예제에서 return c[i] 부분을 다시 보자
-- 
+
+- operator[]가 쓰이면 대부분 리턴 타입은 T&가 된다. 
+
+- item 1에서 다룬 것을 상기해 보면 여기서 auto는 복사 값이 되기 때문에 T&가 아니라 T를 복사하게 된다. 
+
+- 이게 문제가 되는 상황을 살펴 보자
+
+```c++
+std::deque<int> d;
+…
+authAndAccess(d, 5) = 10; 
+// 사용자가 원한 리턴값은  return d[5] 이다.
+// 여기에 10을 넣으려고 할 때, 컴파일 에러가 생긴다. 
+
+// 이는 우리의 의도와 맞지 않다. 우리의 의도처럼 auto가 작동 하도록 예제를 고쳐보자. 
+
+template<typename Container, typename Index>
+decltype(auto) authAndAccess(Container& c, Index i) 
+{ 
+   authenticateUser();
+   return c[i];            //c[i]로 리턴 타입을 추론한다. 
+}
+
+// decltype을 이용해서 c[i] 그대로의 타입을 반환해 줄 수 있게 되었다. 
+```
+
+### 완성 및 사용
+
+- 앞서 살펴본 decltype을 함수에서 사용 하는 예가 다루지 못한 부분이 있다. 
+
+```c++
+template<typename Container, typename Index>
+decltype(auto) authAndAccess(Container& c, Index i) 
+{
+    authenticateUser();
+    return c[i];           
+}
+
+// 이 템플릿 함수에서 리턴 값이 const가 아닌 참조일 때, 사용자는 컨테이너 내부의 값을 수정할 수 있다. 
+// 하지만 rvalue 값은 이 함수를 통해서 전달 될 수 없다.(const lvalue 참조가 아니기 때문에)
+// rvalue 값도 동시에 다룰 수 있도록 함수를 고치는 것이 최종 목적이 되었다. 
+```
 
 
+
+
+## decltype의 변수에서의 사용
+
+- 예를 통해 알아 보자 
+
+```c++
+
+Widget w;
+
+const Widget& cw = w;
+
+auto myWidget1 = cw;  // Widget myWidget1 = cw;
+
+decltype(auto) myWidget2 = cw; // const Widget& myWidget2 = cw;
