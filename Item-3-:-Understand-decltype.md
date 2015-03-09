@@ -140,7 +140,7 @@ auto authAndAccess(Container&& c, Index i) -> decltype(std::forward<Container>(c
 
 ```
 
- ## decltype의 변수에서의 사용
+**## decltype의 변수에서의 사용**
 
 - 예를 통해 알아 보자 
 
@@ -156,7 +156,7 @@ decltype(auto) myWidget2 = cw; // const Widget& myWidget2 = cw;
 
 ```
 
- ## decltype과 ()와의 관계
+**## decltype과 ()와의 관계**
 
 ```c++
 int x = 0;
