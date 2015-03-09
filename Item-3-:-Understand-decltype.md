@@ -111,7 +111,34 @@ auto s = authAndAccess(makeStringDeque(), 5); // std::string s = c[5];
 // 이런 사용을 위해서는 함수가 lvalue와 rvalue 모두 다룰 수 있도록 해야한다. 
 ```
 
-- 오버로딩을 하지 않고 한 번에 lvalue와 rvalue 모두를 다루는 법은 universal reference의 사용하는 것이다. 
+- 오버로딩을 하지 않고 한 번에 lvalue와 rvalue 모두를 다루는 법은 universal reference를 사용하는 것이다. 
+
+- 바뀐 함수는 다음과 같다
+
+```c++
+//c++14 스타일 완성형
+
+template<typename Container, typename Index> 
+decltype(auto) authAndAccess(Container&& c, Index i) //c가 universal reference
+{
+   authenticateUser();
+   return std::forward<Container>(c)[i]; //std::forward의 사용 (Item 25에서 설명)
+}
+
+```
+- 위의 예제는 c++14에서 가능하다. c++11에서의 예제는 다음과 같다
+
+```c++
+//c++11 스타일 완성형
+
+template<typename Container, typename Index> 
+auto authAndAccess(Container&& c, Index i) -> decltype(std::forward<Container>(c)[i])
+{
+   authenticateUser();
+   return std::forward<Container>(c)[i];
+}
+
+
 
 ## decltype의 변수에서의 사용
 
