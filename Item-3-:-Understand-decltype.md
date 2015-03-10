@@ -107,10 +107,9 @@ decltype(auto) authAndAccess(Container& c, Index i)
 ```c++
 std::deque<std::string> makeStringDeque(); // 팩토리 함수
 
-
 auto s = authAndAccess(makeStringDeque(), 5); 
 
-// makeStringDeque()의 반환값이 rvalue라서 함수가 작동하지 않는다. 
+// rvalue 컨테이너가 인자로 들어와서 s에 c[5]를 복사하기를 기대하는 상황
 // 이런 사용을 위해서는 함수가 lvalue와 rvalue 모두 다룰 수 있도록 해야한다. 
 ```
 
