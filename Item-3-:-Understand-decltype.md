@@ -126,6 +126,7 @@ decltype(auto) authAndAccess(Container&& c, Index i) //c가 universal reference
 {
    authenticateUser();
    return std::forward<Container>(c)[i]; //std::forward의 사용 (Item 25에서 설명)
+   // 일단 std::forward는 rvalue는 rvalue로 lvalue는 lvalue로 만들어 준다고 생각하자.
 }
 
 ```
