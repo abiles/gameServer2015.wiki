@@ -56,7 +56,37 @@
    int sum3 = x+y+z; // 가능
 ```
 
-### 
+### C++의 most vexing parse에 {}은 면역이다.
+
+- 먼저 most vexing parse가 무엇인가? (한국말로 해석을 뭐라고해야할지..)
+
+- c++ 컴파일러의 코드 해석 방식에 대한 내용이다.
+
+- c++ 컴파일러는 함수 정의로 해석이 가능하면 무조건 함수 정의로 컴파일러 한다는 것이다. 
+
+- 따라서 다음과 같은 문제가 생길 수 있다. 
+
+```C++
+   Widget w1(10);  // 인자 10과 함께 Widget의 생성자 부르기
+   Widget w2();    // 의도 = 인자 없이 Widget의 생성자 부르기
+                   // 실제 = 인자 없는, Widget를 반환하는 함수 선언
+
+   // 바로 위와 같은 문제를 피하기 위해서 {}을 사용한다.
+
+   Widget w3{};  // 인자 없는 Widget의 생성자 부르기(함수는 {}와 사용할 수 없기 때문에)
+```
+
+## {} 초기화 사용의 단점
+
+```C++
+  class Widget {
+  public:
+   Widget(int i, bool b); // 1번 생성자라고 하자
+   Widget(int i, double d); // 2번 생성자라고 하자
+   Widget(std::initial_list<long double> il); // 3번 생성자라고 하자
+
+
+
 
 
 
