@@ -78,17 +78,70 @@
 
 ## {} 초기화 사용의 단점
 
+- 기억이 나는지 모르겠지만 item 2에서 다뤘던 auto의 문제가 어렴풋이 생각날 것이다.
+- auto의 문제는 auto x = {1};를 auto가 std::initial_list<int>로 추론하면서 발생했다. 
+- auto와 {}의 조합은 문제를 일으킬 수 있다. 
+
 ```C++
+   class Widget {
+   public:
+    Widget(int i, bool b); // 1번 생성자라고 하자
+    Widget(int i, double d); // 2번 생성자라고 하자
+    Widget(std::initial_list<long double> il); // 3번 생성자라고 하자
+    operator float() const;
+    ...
+   };
+
+   Widget w1(10, true); // 1번 생성자 호출
+ 
+   Widget w2{10, true}; // 10과 true를 long double형으로 바꾸면서 
+                        // 3번 생성자 호출(3번 생성자가 없었다면 1번 호출)
+ 
+   Widget w3(10, 5.0);  // 2번 생성자 호출
+ 
+   Widget w4{10, 5.0};  // 10번과 5.0을 long double형으로 바꾸면서
+                        // 3번 생성자 호출(3번 생성자가 없었다면 2번 호출)
+
+Widget w5(w4); // uses parens, calls copy ctor
+Widget w6{w4}; // uses braces, calls
+// std::initializer_list ctor
+// (w4 converts to float, and float
+// converts to long double)
+
+Widget w7(std::move(w4)); // uses parens, calls move ctor
+Widget w8{std::move(w4)}; // uses braces, calls
+// std::initializer_list ctor
+// (for same reason as w6)
+```
+
+- 위의 예에서 본 3번 생성자가 다른 형태일 경우 컴파일 에러가 생길 수도 있다.
+
+```C++
+   // 축소 변환에 따른 컴파일 에러 
   class Widget {
-  public:
-   Widget(int i, bool b); // 1번 생성자라고 하자
-   Widget(int i, double d); // 2번 생성자라고 하자
-   Widget(std::initial_list<long double> il); // 3번 생성자라고 하자
+   public:
+    ...
+    Widget(std::initial_list<bool> il); // 아까와 다르게 bool을 T의 타입으로 갖는다
+    
+    ...
+   };
+   
+   Widget w{10, 5.0}; // 컴파일 실패, 축소 변환은 안됨
 
+   // 암묵적 형변환이 불가능한 타입이라면 기본의 
+   class Widget {
+   public:
+    Widget(int i, bool b); // 1번 생성자라고 하자
+    Widget(int i, double d); // 2번 생성자라고 하자
+    Widget(std::initial_list<std::string> il); // 이번에는 std::string을 T의 타입으로 갖는다
+    
+    ...
+   };
 
-
-
-
+   Widget w{10, 5.0}; // std::string으로의 변환 불가
+                      // 이 경우에는 2번 생성자를 호출한다. 
+                      // 즉 T타입으로 변환이 안되면 다른 생성자를 찾는다. 
+```
 
 
 
