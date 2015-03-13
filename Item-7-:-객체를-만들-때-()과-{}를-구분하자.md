@@ -17,12 +17,13 @@
    w1 = w2;         // 대입, 대입연산자 호출
 ```
 
-## uniform initiallization
+## uniform initialization
 
 ### 등장 배경
 - C++98에서 개발자가 원하는 초기화가 지원되지 않는 경우가 있었기 때문에
 - 이를테면 ``std::vector<int> v`` 를 ``1,2,3``으로 생성과 동시에 초기화 하는 방법
-
+- 다양한 초기화 구문으로 인한 혼란에서 벗어나고, 이전에 다룰수 없었던 초기화까지 다루기 위해 등장
+- 책에서는 ``uniform initialization``을 소개된 개념으로, ``braced initialization``을 실행 구문으로 얘기하고 있다. 
 
 
 
