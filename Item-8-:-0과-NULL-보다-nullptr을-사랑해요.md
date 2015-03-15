@@ -79,8 +79,8 @@
   auto result1 = lockAndCall(f1, f1m, 0); // 에러 (4번)
   auto result2 = lockAndCall(f2, f2m, NULL); //에러 (5번)
   auto result3 = lockAndCall(f3, f3m, nullptr); // 작동 (6번)
-
-  // 4번 상황의 에러에 대한 설명
+```
+- 4번 상황의 에러에 대한 설명
   // 1번 부분과는 다르게 4번은 에러가 난다. 
   // 왜냐하면 1번은 직접 f1의 인자로 0을 전달하면서
   // 컴파일러가 이를 울며겨자먹기로 포인터로 해석할 수 있었다. 
