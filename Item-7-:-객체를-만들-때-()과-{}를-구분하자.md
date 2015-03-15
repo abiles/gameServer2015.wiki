@@ -87,7 +87,7 @@
    public:
     Widget(int i, bool b); // 1번 생성자라고 하자
     Widget(int i, double d); // 2번 생성자라고 하자
-    Widget(std::initial_list<long double> il); // 3번 생성자라고 하자
+    Widget(std::initializer_list<long double> il); // 3번 생성자라고 하자
     operator float() const;
     ...
    };
