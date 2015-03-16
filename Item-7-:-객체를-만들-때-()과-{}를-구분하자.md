@@ -102,16 +102,16 @@
    Widget w4{10, 5.0};  // 10번과 5.0을 long double형으로 바꾸면서
                         // 3번 생성자 호출(3번 생성자가 없었다면 2번 호출)
 
-Widget w5(w4); // uses parens, calls copy ctor
-Widget w6{w4}; // uses braces, calls
-// std::initializer_list ctor
-// (w4 converts to float, and float
-// converts to long double)
+   Widget w5(w4); // uses parens, calls copy ctor
+   Widget w6{w4}; // uses braces, calls
+                  // std::initializer_list ctor
+                  // (w4 converts to float, and float
+                  // converts to long double)
 
-Widget w7(std::move(w4)); // uses parens, calls move ctor
-Widget w8{std::move(w4)}; // uses braces, calls
-// std::initializer_list ctor
-// (for same reason as w6)
+   Widget w7(std::move(w4)); // uses parens, calls move ctor
+   Widget w8{std::move(w4)}; // uses braces, calls
+                             // std::initializer_list ctor
+                             // (for same reason as w6)
 ```
 
 - 위의 예에서 본 3번 생성자가 다른 형태일 경우 컴파일 에러가 생길 수도 있다.
@@ -143,5 +143,48 @@ Widget w8{std::move(w4)}; // uses braces, calls
                       // 즉 T타입으로 변환이 안되면 다른 생성자를 찾는다. 
 ```
 
+## {} 사용의 edge case
+```C++
+   class Widget {
+   public:
+     Widget(); // 기본 생성자
 
+     Widget(std::initializer_list<int> il); // initializer_list 생성자
+     ...
+   };
+   
+   Widget w1; // 기본생성자가 불린다. 
+   Widget w2{}; // 역시 기본생성자가 불린다. 
+   Widget w3(); // most vexing parse! 함수가 생성된다.
+
+   Widget w4({}); // empty list로 initializer_list 생성자가 불린다. 
+   Widget w5{{}}; // w4와 같다.
+```
+
+## std::initializer_list와 STL
+```C++
+   std::vector<int> v1(10,20); // STL문법에 따라 
+                               // 20을 값으로 가지는 10개의 원소가 생성
+   std::vector<int> v2{10,20}; // std::initializer_list로 만들어진 원소 2개
+                               // 그 값은 각각 10, 20이다.
+
+   // 마지막으로 뒤에 다룰 내용 미리보기
+   // 템플릿 함수 안에서 ()와 {}가 쓰이는 상황이 있다. 
+   template<typename T, typename ... Ts>
+   void doSomeWork(Ts&&...param)
+   { 
+     // 여기서 어떤 T 객체를 만든다.
+   };
+   
+   // 이 때 호출자가 선택할 수 있는 vector를 쓰는 방식은 두 가지가 될 수 있다. 
+   1. T local object(std::forward<Ts>(Params)...); // 소괄호를 쓰는 경우
+   2. T local object{std::forward<Ts>(Params)...}; // 대괄호를 쓰는 경우
+
+   1 번의 경우 예 :  doSomeWork<std::vector<int>>(10,20); // 원소 10개 생김
+   2 번의 경우 예 :  doSomeWork<<std::vector<int>>{10,20}; // 원소 2개 생김
+  
+   // 이를 함수 만드는 사람이 미리 알 수 있는가? -> 알 수 없다. 
+   // 오직 호출자만이 알 수 있다. 
+   // 그러나 뒤쪽 item 21에서 이 문제를 다루도록 할 것이다. 
+```
 
