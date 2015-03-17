@@ -49,21 +49,21 @@
   ...
   { 
     MuxGuard g(f1m);
-    auto reuslt = f1(0); // 실행 가능(1번이라 하자)
+    auto result = f1(0); // 실행 가능(1번이라 하자)
   }
   ...
 
   ...
   { 
     MuxGuard g(f2m);
-    auto reuslt = f2(NULL); // 실행 가능(2번)
+    auto result = f2(NULL); // 실행 가능(2번)
   }
   ...
 
   ...
   { 
     MuxGuard g(f3m);
-    auto reuslt = f3(nullptr); // 실행 가능(3번)
+    auto result = f3(nullptr); // 실행 가능(3번)
   }
   ...
 
