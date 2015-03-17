@@ -177,11 +177,11 @@
    };
    
    // 이 때 호출자가 선택할 수 있는 vector를 쓰는 방식은 두 가지가 될 수 있다. 
-   1. T local object(std::forward<Ts>(Params)...); // 소괄호를 쓰는 경우
-   2. T local object{std::forward<Ts>(Params)...}; // 대괄호를 쓰는 경우
+   1. T localObject(std::forward<Ts>(Params)...); // 소괄호를 쓰는 경우
+   2. T localObject{std::forward<Ts>(Params)...}; // 중괄호를 쓰는 경우
 
    1 번의 경우 예 :  doSomeWork<std::vector<int>>(10,20); // 원소 10개 생김
-   2 번의 경우 예 :  doSomeWork<<std::vector<int>>{10,20}; // 원소 2개 생김
+   2 번의 경우 예 :  doSomeWork<std::vector<int>>{10,20}; // 원소 2개 생김
   
    // 이를 함수 만드는 사람이 미리 알 수 있는가? -> 알 수 없다. 
    // 오직 호출자만이 알 수 있다. 
