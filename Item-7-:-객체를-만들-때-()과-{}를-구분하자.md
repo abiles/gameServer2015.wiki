@@ -161,7 +161,7 @@
    Widget w5{{}}; // w4와 같다.
 ```
 
-## std::initializer_list와 STL
+## std::initializer_list와 vector
 ```C++
    std::vector<int> v1(10,20); // STL문법에 따라 
                                // 20을 값으로 가지는 10개의 원소가 생성
