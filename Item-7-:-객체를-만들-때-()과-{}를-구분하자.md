@@ -51,7 +51,7 @@
    // 암묵적 축소 변환이 일어날 수 있는 상황
    double x,y,z;
    ...
-   int sum1{x+y+z}; // 에러, x+y+z가 int의 표현 범위보다 클 수 있어서
+   int sum1{x+y+z}; // 컴파일 에러, x+y+z가 int의 표현 범위보다 클 수 있어서
    int sum2(x+y+z); // 가능
    int sum3 = x+y+z; // 가능
 ```
