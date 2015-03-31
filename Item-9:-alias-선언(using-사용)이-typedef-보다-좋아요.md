@@ -29,12 +29,13 @@
   struct MyAllocList{
    typedef std::list<T, MyAlloc<T>> type;
   };
-  
+  //typedef로 정의한 타입 사용시
   MyAllocList<Widget>::type lw;
+
   // using을 사용하는 경우
   template<typename T>
   using MyAllocList = std::list<T, MyAlloc<T>>;
-
+  // using으로 정의한 타입 사용시
   MyAllocList<Widget> lw;
 
 ```
