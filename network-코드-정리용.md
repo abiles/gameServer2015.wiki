@@ -39,4 +39,30 @@ std::vector<int>::iterator it = std::find(values.begin(),values.end(), 1983);
 // 그렇기 때문에 values.insert(it, 1998)의 it는 `수정`을 하고 있지 않다. 
 
 values.insert(it, 1998);
+
+
+// 컴파일 되지 않습니다
+
+// 아래 쪽에서 쉽게 사용하기 위해 typedef를 해두었습니다
+typedef std::vector<int>::iterator IterT; 
+std::vector<int>::const_iterator ConstIterT; 
+
+std::vector<int> values;
+…
+ConstIterT ci =
+std::find(static_cast<ConstIterT>(values.begin()), // 각각을 캐스팅 했습니다
+          static_cast<ConstIterT>(values.end()),
+          1983);
+
+// 컴파일 되지 않습니다
+values.insert(static_cast<IterT>(ci), 1998); 
+
+// const_iterator를 iterator로 변환 방식이 존재하지 않습니다
+// 이는 static_cast를 써도 불가능 합니다
+// reinterpret_cast로도 불가능합니다
+// c++11에서도 불가능한데, const_iterator에서 iterator로의 변환은
+// 정말 그래야 하는 경우가 아니라면 바꿔서는 안되기 때문입니다
+// 어떤 방식으로 변환할 수는 있겠으나
+// 명확하지도, 어느 곳에나 적용가능한 것도 아닙니다
+
 ```
