@@ -5,6 +5,28 @@ class Polynomial
   using RootsType = std::vector<double>; 
   RootsType roots() const; // 제곱근을 구하는 함수
   …
+
+class Polynomial {
+public:using RootsType = std::vector<double>;
+
+RootsType roots() const
+{
+  // 아직 한번도 계산 안했다면 계산합니다
+  if (!rootsAreValid) 
+  { 
+    // 여기에 계산과 관련된 코드가 있다고 합시다
+    // 매우매우 비싼 연산입니다
+    ... 
+
+    rootsAreValid = true;
+  }
+  return rootVals;
+}
+
+private: 
+  mutable bool rootsAreValid{ false }; 
+  mutable RootsType rootVals{}; 
+
 };
 ```
 
