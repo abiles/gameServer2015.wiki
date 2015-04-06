@@ -1,9 +1,10 @@
 ```c++
-class Polynomial {
-public:
-using RootsType = std::vector<double>; 
-RootsType roots() const;
-…
+class Polynomial 
+{
+  public:
+  using RootsType = std::vector<double>; 
+  RootsType roots() const; // 제곱근을 구하는 함수
+  …
 };
 ```
 
