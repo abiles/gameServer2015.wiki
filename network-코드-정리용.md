@@ -1,4 +1,14 @@
 ```c++
+class Polynomial {
+public:
+using RootsType = std::vector<double>; 
+RootsType roots() const;
+…
+};
+```
+
+
+```c++
 //nagle 알고리즘
 
 #include <winsock2.h>
