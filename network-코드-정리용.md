@@ -66,3 +66,16 @@ values.insert(static_cast<IterT>(ci), 1998);
 // 명확하지도, 어느 곳에나 적용가능한 것도 아닙니다
 
 ```
+
+```C++
+// C++11
+
+std::vector<int> values; 
+…
+
+// cbegin과 cend를 사용하고 있습니다
+auto it = std::find(values.cbegin(),values.cend(), 1983); 
+
+// 이제 인자로 const_iterator도 받습니다
+values.insert(it, 1998);
+```
