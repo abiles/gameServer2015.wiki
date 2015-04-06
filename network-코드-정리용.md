@@ -29,11 +29,11 @@ rc = WSAAsyncSelect(s, hWnd, wMsg2, FD_WRITE);
 
 std::vector<int> values;
 …
-// 이 때 1983이라는 값이 values에 없다고 하자
+// 이 때 1983이라는 값이 values에 없다고 합시다
 std::vector<int>::iterator it = std::find(values.begin(),values.end(), 1983);
 
 // values에 1983이라는 값이 없기 때문에 
-// std::find는 values.end()를 반환한다.
+// std::find는 values.end()를 반환합니다
 // values.end()는 container의 마지막 원소 다음의(미 사용 영역) 반복자이다
 // 따라서 values.insert는 내용의 수정으로 보지 않고 삽입으로 볼 수 있다
 // 그렇기 때문에 values.insert(it, 1998)의 it는 `수정`을 하고 있지 않다. 
@@ -78,4 +78,25 @@ auto it = std::find(values.cbegin(),values.cend(), 1983);
 
 // 이제 인자로 const_iterator도 받습니다
 values.insert(it, 1998);
+```
+
+
+```c++
+// C++14
+// C++11에서는 비멤버함수로 begin()과 end()를 추가했습니다
+// 하지만 cbegin(), cend()등은 C++14에서 추가 되었습니다
+
+template<typename C, typename V>
+void findAndInsert(C& container, const V& targetVal, const V& insertVal) 
+{ 
+  using std::cbegin; 
+  using std::cend;
+ 
+  // 여기서 cbegin과 cend가 비멤버함수임을 주목해서 봐야 합니다
+  // 비멤버함수은 cbegin과 cend를 통해서 Container에 관계없는
+  // const_iterator를 획득할 수 있게 되었습니다
+  auto it = std::find(cbegin(container), cend(container), targetVal);
+
+  container.insert(it, insertVal);
+}
 ```
