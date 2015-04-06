@@ -22,3 +22,21 @@ rc = WSAAsyncSelect(s, hWnd, wMsg1, FD_READ | FD_WRITE);
 rc = WSAAsyncSelect(s, hWnd, wMsg1, FD_READ);
 rc = WSAAsyncSelect(s, hWnd, wMsg2, FD_WRITE);
 ```
+
+```c++
+
+// C++98일 경우
+
+std::vector<int> values;
+…
+// 이 때 1983이라는 값이 values에 없다고 하자
+std::vector<int>::iterator it = std::find(values.begin(),values.end(), 1983);
+
+// values에 1983이라는 값이 없기 때문에 
+// std::find는 values.end()를 반환한다.
+// values.end()는 container의 마지막 원소 다음의(미 사용 영역) 반복자이다
+// 따라서 values.insert는 내용의 수정으로 보지 않고 삽입으로 볼 수 있다
+// 그렇기 때문에 values.insert(it, 1998)의 it는 `수정`을 하고 있지 않다. 
+
+values.insert(it, 1998);
+```
