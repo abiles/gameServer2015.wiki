@@ -100,3 +100,11 @@ void findAndInsert(C& container, const V& targetVal, const V& insertVal)
   container.insert(it, insertVal);
 }
 ```
+
+```C++
+template <class C>
+auto cbegin(const C& container)->decltype(std::begin(container))
+{
+  return std::begin(container); // 아래에서 자세하게 설명
+}
+```
